@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>RA ONE VPN</title>
+
+<!-- Yekan Bakh فارسی از CDN -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'YekanBakh';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: 'YekanBakh';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight: 500; font-display: swap;
+}
+@font-face {
+  font-family: 'YekanBakh';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-SemiBold.woff2') format('woff2');
+  font-weight: 600; font-display: swap;
+}
+@font-face {
+  font-family: 'YekanBakh';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700; font-display: swap;
+}
+@font-face {
+  font-family: 'YekanBakh';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+  font-weight: 800; font-display: swap;
+}
+@font-face {
+  font-family: 'YekanBakh';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Black.woff2') format('woff2');
+  font-weight: 900; font-display: swap;
+}
+</style>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={
+  darkMode:'class',
+  theme:{extend:{
+    fontFamily:{ yb:['YekanBakh','sans-serif'], mono:['Space Mono','monospace'] },
+    keyframes:{
+      fadeUp:   {from:{opacity:'0',transform:'translateY(18px)'},to:{opacity:'1',transform:'translateY(0)'}},
+      fadeIn:   {from:{opacity:'0'},to:{opacity:'1'}},
+      slideUp:  {from:{opacity:'0',transform:'translateY(100%)'},to:{opacity:'1',transform:'translateY(0)'}},
+      slideDown:{from:{opacity:'1',transform:'translateY(0)'},to:{opacity:'0',transform:'translateY(-20px)'}},
+      shimmer:  {from:{backgroundPosition:'-200% 0'},to:{backgroundPosition:'200% 0'}},
+      spin:     {from:{transform:'rotate(0deg)'},to:{transform:'rotate(360deg)'}},
+      float:    {'0%,100%':{transform:'translateY(0)'},'50%':{transform:'translateY(-8px)'}},
+      glow:     {'0%,100%':{boxShadow:'0 0 24px rgba(0,102,204,.45)'},'50%':{boxShadow:'0 0 48px rgba(0,102,204,.75)'}},
+      ripple:   {from:{transform:'scale(0)',opacity:'.5'},to:{transform:'scale(4)',opacity:'0'}},
+      typing:   {from:{width:'0'},to:{width:'100%'}},
+      blink:    {'0%,100%':{borderColor:'transparent'},'50%':{borderColor:'#fff'}},
+      orbFloat: {'0%,100%':{transform:'translate(0,0)'},'33%':{transform:'translate(20px,-18px)'},'66%':{transform:'translate(-15px,12px)'}},
+      scaleIn:  {from:{opacity:'0',transform:'scale(.88)'},to:{opacity:'1',transform:'scale(1)'}},
+      welcomeOut:{from:{opacity:'1',transform:'scale(1)'},to:{opacity:'0',transform:'scale(1.04)'}},
+    },
+    animation:{
+      fadeUp: 'fadeUp .45s cubic-bezier(.22,1,.36,1) both',
+      fu1:    'fadeUp .45s .08s cubic-bezier(.22,1,.36,1) both',
+      fu2:    'fadeUp .45s .16s cubic-bezier(.22,1,.36,1) both',
+      fu3:    'fadeUp .45s .24s cubic-bezier(.22,1,.36,1) both',
+      fu4:    'fadeUp .45s .32s cubic-bezier(.22,1,.36,1) both',
+      fu5:    'fadeUp .45s .40s cubic-bezier(.22,1,.36,1) both',
+      shimmer:'shimmer 2s linear infinite',
+      spin:   'spin .75s linear infinite',
+      float:  'float 3.5s ease-in-out infinite',
+      glow:   'glow 3s ease-in-out infinite',
+      ripple: 'ripple .6s ease-out forwards',
+      scaleIn:'scaleIn .4s cubic-bezier(.22,1,.36,1) both',
+      orb:    'orbFloat 9s ease-in-out infinite',
+      typing: 'typing 2.8s steps(28,end) forwards',
+      blink:  'blink .75s step-end infinite',
+      slideUp:'slideUp .5s cubic-bezier(.22,1,.36,1) both',
+      welcomeOut:'welcomeOut .45s cubic-bezier(.22,1,.36,1) forwards',
+    },
+  }}
+};
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+::-webkit-scrollbar{width:0}
+body{font-family:'YekanBakh','sans-serif';-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ── Ocean Blue Token System ── */
+:root{
+  --b1:#0A1628; --b2:#0D1E35; --b3:#112440; --b4:#152B4E;
+  --ocean:#0066CC; --ocean-l:#2E8FE8; --ocean-d:#004D99;
+  --ocean-g:rgba(0,102,204,.35);
+  --teal:#0891B2; --teal-l:#22D3EE;
+  --card:#111E33; --card2:#162440;
+  --border:rgba(255,255,255,.07); --border2:rgba(255,255,255,.12);
+  --t1:#EEF4FF; --t2:#7A9EC4; --t3:#3D5A80;
+  --green:#10B981; --red:#EF4444; --amber:#F59E0B;
+}
+.light{
+  --b1:#EBF4FF; --b2:#DBE9FA; --b3:#C8DDF6;
+  --ocean:#0055AA; --ocean-l:#0066CC; --ocean-d:#003D80;
+  --card:#FFFFFF; --card2:#F0F7FF;
+  --border:rgba(0,0,0,.07); --border2:rgba(0,0,0,.12);
+  --t1:#0A1628; --t2:#3D5A80; --t3:#7A9EC4;
+}
+
+body{background:var(--b1);color:var(--t1)}
+
+/* ── glass ── */
+.glass{background:rgba(13,30,53,.88);border:1px solid var(--border);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.light .glass{background:rgba(255,255,255,.9);border-color:var(--border)}
+
+/* ── card ── */
+.c1{background:var(--card);border:1px solid var(--border)}
+.c2{background:var(--card2);border:1px solid var(--border)}
+
+/* ── inp ── */
+.inp{background:rgba(255,255,255,.05);border:1.5px solid var(--border2);color:var(--t1);transition:border-color .2s,box-shadow .2s;font-family:'YekanBakh',sans-serif}
+.light .inp{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.12)}
+.inp::placeholder{color:var(--t3)}
+.inp:focus{outline:none;border-color:var(--ocean);box-shadow:0 0 0 3px rgba(0,102,204,.2)}
+[dir=rtl] .inp{text-align:right}
+[dir=ltr] .inp{text-align:left}
+
+/* ── nav ── */
+.nav-item .ni{color:var(--t3);transition:color .25s,transform .3s cubic-bezier(.22,1,.36,1)}
+.nav-item .nl{color:var(--t3);transition:color .25s;font-size:10px;font-weight:600;font-family:'YekanBakh',sans-serif}
+.nav-item.active{background:rgba(0,102,204,.15);border-radius:14px}
+.nav-item.active .ni{color:var(--ocean-l);transform:scale(1.18) translateY(-1px)}
+.nav-item.active .nl{color:var(--ocean-l)}
+
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 14px 0}
+.top-bar .brand{display:flex;align-items:center;gap:8px}
+.top-bar .brand-icon{width:32px;height:32px;background:linear-gradient(135deg,#004D99,#2E8FE8);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 4px 12px rgba(0,102,204,.45)}
+.top-bar .brand-title{font-size:15px;font-weight:800;background:linear-gradient(135deg,var(--t1),var(--ocean-l));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.top-bar .actions{display:flex;gap:8px}
+.top-bar .top-btn{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s;border:none;background:transparent}
+.top-bar .top-btn:active{transform:scale(.95)}
+.top-bar .top-btn.lang-btn{font-size:11px;font-weight:700;color:var(--ocean-l)}
+.top-bar .top-btn.theme-btn{font-size:16px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:72px;display:flex;align-items:stretch;padding:0 4px;padding-bottom:env(safe-area-inset-bottom);z-index:200}
+.bottom-nav .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:6px 2px;cursor:pointer;border:none;background:transparent}
+
+/* ── screens ── */
+.screen{display:none;padding:14px 14px 92px}
+.screen.active{display:block}
+
+/* ── progress ── */
+.prog-fill{height:100%;border-radius:100px;position:relative;overflow:hidden;width:0;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+.prog-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);background-size:200% 100%;animation:shimmer 2.2s linear infinite}
+
+/* ── skeleton ── */
+.skel{background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:shimmer 1.5s linear infinite;border-radius:12px}
+
+/* ── ripple ── */
+.rpl{position:relative;overflow:hidden}
+.rpl .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.22);animation:ripple .6s ease-out forwards;pointer-events:none}
+
+/* ── toast ── */
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-90px);transition:transform .38s cubic-bezier(.22,1,.36,1);z-index:9999;white-space:nowrap}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── welcome splash ── */
+#welcome-splash{position:fixed;inset:0;z-index:8000;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#welcome-splash.hide{animation:welcomeOut .45s cubic-bezier(.22,1,.36,1) forwards}
+
+/* typing cursor */
+.type-wrap{display:inline-block;overflow:hidden;white-space:nowrap;border-right:3px solid rgba(255,255,255,.8);animation:typing 2.8s steps(28,end) forwards, blink .75s step-end 2.8s 4}
+
+/* ── auth screen ── */
+#auth-screen{position:fixed;inset:0;z-index:7000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:var(--b1)}
+#auth-screen.done{display:none}
+
+/* ── admin panel ── */
+#admin-panel{display:none;position:fixed;inset:0;z-index:3000;overflow-y:auto;background:var(--b1)}
+#admin-panel.open{display:block;animation:slideUp .35s cubic-bezier(.22,1,.36,1)}
+.admin-header{position:sticky;top:0;z-index:10;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.admin-back-btn{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;border:none;background:transparent;transition:transform .2s}
+.admin-back-btn:active{transform:scale(.95)}
+.admin-header-text p{margin:0}
+.admin-header-text p:first-child{font-size:16px;font-weight:700}
+.admin-header-text p:last-child{font-size:11px;color:var(--t3)}
+.admin-status{margin-right:auto;background:rgba(0,102,204,.15);border:1px solid rgba(0,102,204,.3);color:var(--ocean-l);font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px}
+#admin-content{padding:14px}
+
+/* ── plan card ── */
+.plan-c{border:2px solid var(--border2);background:var(--card);border-radius:20px;padding:16px;cursor:pointer;transition:all .25s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+.plan-c.sel{border-color:var(--ocean);background:rgba(0,102,204,.1);box-shadow:0 0 0 1px var(--ocean),0 8px 28px rgba(0,102,204,.3)}
+.plan-c .pop{position:absolute;top:10px;right:12px;background:var(--ocean);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;font-family:'YekanBakh',sans-serif}
+[dir=ltr] .plan-c .pop{right:auto;left:12px}
+
+/* ── app logo card ── */
+.app-logo{width:44px;height:44px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.app-logo-fb{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+
+/* ── config box ── */
+.cfg-box{background:rgba(0,102,204,.08);border:1px solid rgba(0,102,204,.25);border-radius:12px;padding:10px 12px;font-family:'Space Mono',monospace;font-size:11px;color:var(--ocean-l);word-break:break-all;line-height:1.6;cursor:pointer;transition:background .2s}
+.cfg-box:active{background:rgba(0,102,204,.18)}
+
+/* ── referral card ── */
+.ref-card{background:linear-gradient(135deg,rgba(0,102,204,.18),rgba(8,145,178,.12));border:1px solid rgba(0,102,204,.3);border-radius:22px;padding:20px;position:relative;overflow:hidden}
+
+/* ── support item ── */
+.sup-i{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:18px;cursor:pointer;transition:transform .2s,background .2s;text-decoration:none;color:var(--t1)}
+.sup-i:active{transform:scale(.98);background:var(--card2)}
+
+/* ── hero orb ── */
+.orb{position:absolute;border-radius:50%;filter:blur(48px);pointer-events:none}
+
+/* ── card number ── */
+.cardnum{font-family:'Space Mono',monospace;letter-spacing:3px;word-spacing:8px}
+.auth-logo{width:58px;height:58px;background:linear-gradient(135deg,#004D99,#0066CC,#2E8FE8);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 32px rgba(0,102,204,.55)}
+#auth-screen .auth-copy{text-align:center}
+#auth-screen .auth-copy p:first-child{font-size:18px;font-weight:800;margin-bottom:4px;font-family:'YekanBakh',sans-serif}
+#auth-screen .auth-copy p:last-child{font-size:13px;color:var(--t2);font-family:'YekanBakh',sans-serif}
+#auth-screen .auth-spinner{width:36px;height:36px;border-radius:50%;border:3px solid rgba(0,102,204,.2);border-top-color:var(--ocean-l)}
+#welcome-splash{display:none}
+#welcome-splash .welcome-bg{position:absolute;inset:0;background:var(--b1);filter:blur(0)}
+#welcome-splash .welcome-overlay{position:absolute;inset:0;background:rgba(10,22,40,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#welcome-splash .welcome-orb{position:absolute;border-radius:50%;filter:blur(48px);pointer-events:none}
+#welcome-splash .welcome-orb.large{width:300px;height:300px;background:radial-gradient(circle,#0066CC,transparent 70%);top:-80px;right:-60px;opacity:.35;animation:orb 9s ease-in-out infinite}
+#welcome-splash .welcome-orb.small{width:220px;height:220px;background:radial-gradient(circle,#0891B2,transparent 70%);bottom:-50px;left:-40px;opacity:.25;animation:orb 12s ease-in-out infinite reverse}
+#welcome-splash .welcome-main{position:relative;z-index:1;text-align:center;padding:0 32px}
+#welcome-splash .welcome-logo{width:72px;height:72px;background:linear-gradient(135deg,#004D99,#0066CC,#2E8FE8);border-radius:22px;display:inline-flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:24px;box-shadow:0 12px 40px rgba(0,102,204,.6);animation:float 3.5s ease-in-out infinite,glow 3s ease-in-out infinite}
+#welcome-splash .welcome-title{margin-bottom:12px;font-family:'Space Mono',monospace;font-size:clamp(14px,4vw,20px);color:#fff;font-weight:700}
+#welcome-splash .welcome-sub{font-size:13px;color:rgba(255,255,255,.55);font-family:'YekanBakh',sans-serif;margin-bottom:32px}
+#welcome-splash .welcome-dots{display:flex;justify-content:center;gap:6px}
+#welcome-splash .welcome-dots .dot{width:8px;height:8px;border-radius:50%;background:var(--ocean-l);animation:blink .75s step-end infinite}
+#welcome-splash .welcome-dots .dot:nth-child(1){animation-delay:0s}
+#welcome-splash .welcome-dots .dot:nth-child(2){animation-delay:.25s}
+#welcome-splash .welcome-dots .dot:nth-child(3){animation-delay:.5s}
+#main-app{display:none}
+</style>
+</head>
+<body class="min-h-dvh">
+
+<!-- ══ AUTH LOADING ══ -->
+<div id="auth-screen">
+  <div class="auth-logo animate-float">🛡️</div>
+  <div class="auth-copy">
+    <p>RA ONE VPN</p>
+    <p id="auth-msg">در حال اعتبارسنجی...</p>
+  </div>
+  <div class="auth-spinner animate-spin"></div>
+</div>
+
+<!-- ══ WELCOME SPLASH ══ -->
+<div id="welcome-splash">
+  <!-- blurred dashboard bg -->
+  <div class="welcome-bg"></div>
+  <!-- dark overlay -->
+  <div class="welcome-overlay"></div>
+  <!-- orbs -->
+  <div class="welcome-orb large"></div>
+  <div class="welcome-orb small"></div>
+
+  <div class="welcome-main">
+    <!-- Logo -->
+    <div class="welcome-logo">🛡️</div>
+    <!-- Typing text -->
+    <div class="welcome-title">
+      <span class="type-wrap" id="typing-text">Welcome to RA ONE VPN</span>
+    </div>
+    <p class="welcome-sub" id="wel-sub"> فراتر از یک فروشگاه</p>
+    <!-- dots -->
+    <div class="welcome-dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN APP ══ -->
+<div id="main-app">
+
+  <!-- TOP BAR -->
+  <header class="glass top-bar">
+    <div class="brand">
+      <div class="brand-icon">🛡️</div>
+      <span class="brand-title">RA ONE VPN</span>
+    </div>
+    <div class="actions">
+      <button type="button" onclick="toggleLang()" class="c1 top-btn lang-btn" onmousedown="this.style.transform='scale(.9)'" onmouseup="this.style.transform=''"><span id="lang-btn">EN</span></button>
+      <button type="button" onclick="toggleTheme()" class="c1 top-btn theme-btn" onmousedown="this.style.transform='scale(.9)'" onmouseup="this.style.transform=''"><span id="theme-btn">🌙</span></button>
+    </div>
+  </header>
+
+  <!-- SCREENS -->
+  <div id="screen-dashboard" class="screen active"></div>
+  <div id="screen-buy"       class="screen"></div>
+  <div id="screen-services"  class="screen"></div>
+  <div id="screen-support"   class="screen"></div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="glass bottom-nav">
+    <button type="button" class="nav-item active" id="nav-dashboard" onclick="navigate('dashboard')">
+      <svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span class="nl" data-fa="داشبورد" data-en="Dashboard">داشبورد</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-buy" onclick="navigate('buy')">
+      <svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="nl" data-fa="خرید" data-en="Buy">خرید</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-services" onclick="navigate('services')">
+      <svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      <span class="nl" data-fa="سرویس‌ها" data-en="Services">سرویس‌ها</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-support" onclick="navigate('support')">
+      <svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="nl" data-fa="پشتیبانی" data-en="Support">پشتیبانی</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ══ ADMIN PANEL ══ -->
+<div id="admin-panel">
+  <div class="glass admin-header">
+    <button onclick="closeAdmin()" class="c1 admin-back-btn" onmousedown="this.style.transform='scale(.9)'" onmouseup="this.style.transform=''">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="admin-header-text">
+      <p>پنل مدیریت</p>
+      <p>Admin Panel</p>
+    </div>
+    <span class="admin-status">⚙️ Admin</span>
+  </div>
+  <div id="admin-content"></div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div id="toast" class="c1">
+  <span id="ti">✅</span><span id="tm"></span>
+</div>
+
+<script>
+/* ═══════ CONFIG ═══════ */
+const API_BASE   = 'https://your-backend.railway.app';
+const BOT_LINK   = 'https://t.me/ra_one_vpn_bot';
+const SUP_LINK   = 'https://t.me/saqhie';
+const CARD_NUM   = '6037 9975 1234 5678';
+const SUP_ID     = '@saqhie';
+const ADMIN_IDS  = ['123456789'];
+
+/* ═══════ STATE ═══════ */
+const S={
+  lang:'fa', dark:true, screen:'dashboard',
+  user:null, authOk:false,
+  services:[], activePlan:null, selPlan:null, custGB:5, adminTab:'users',
+  testUsed: false,        // آیا پنل تست قبلاً دریافت شده
+  testRequested: false,   // آیا درخواست تست در جریان است
+};
+
+/* ═══════ MOCK DATA ═══════ */
+const MOCK_SVC=[
+  {id:1,name:'VPN خانه',   total_gb:20,rem_mb:4800,exp:'2024-03-15',devices:3,status:'active',days:18,
+   config:'vless://uuid1@server.ra-one.net:443?type=ws&security=tls#VPN-Home',
+   sub:'https://sub.ra-one.net/api/v1/client/subscribe?token=abc123home'},
+  {id:2,name:'گیمینگ',     total_gb:10,rem_mb:150, exp:'2024-02-28',devices:1,status:'active',days:3,
+   config:'vless://uuid2@server.ra-one.net:443?type=ws&security=tls#Gaming',
+   sub:'https://sub.ra-one.net/api/v1/client/subscribe?token=abc123game'},
+  {id:3,name:'آیفون',      total_gb:5, rem_mb:2048,exp:'2024-04-01',devices:1,status:'active',days:45,
+   config:'vless://uuid3@server.ra-one.net:443?type=ws&security=tls#iPhone',
+   sub:'https://sub.ra-one.net/api/v1/client/subscribe?token=abc123ios'},
+];
+const MOCK_PAYS=[
+  {id:1,user:'علی محمدی', amount:100000,plan:'10GB',status:'pending',  date:'۱۴۰۳/۱۱/۰۵'},
+  {id:2,user:'سارا رضایی',amount:50000, plan:'5GB', status:'confirmed',date:'۱۴۰۳/۱۱/۰۴'},
+  {id:3,user:'احمد کریمی',amount:200000,plan:'20GB',status:'confirmed',date:'۱۴۰۳/۱۱/۰۳'},
+];
+const MOCK_USERS=[
+  {id:1,name:'علی محمدی', un:'@ali_mohammadi',tg:'123456789',svcs:3},
+  {id:2,name:'سارا رضایی',un:'@sara_r',       tg:'987654321',svcs:1},
+  {id:3,name:'احمد کریمی',un:'@ahmad_k',      tg:'456789123',svcs:2},
+];
+const PLANS=[
+  {id:1,gb:5, price:50000},
+  {id:2,gb:10,price:100000,pop:true},
+  {id:3,gb:15,price:150000},
+  {id:4,gb:20,price:200000},
+];
+
+/* VPN App data با لوگوهای واقعی */
+const APPS=[
+  {
+    name:'v2rayNG', os:'Android',
+    logo:'https://raw.githubusercontent.com/2dust/v2rayNG/master/V2rayNG/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png',
+    color:'#4CAF50',
+    dfa:'محبوب‌ترین کلاینت اندروید — رایگان و متن‌باز',
+    den:'Most popular Android client — free & open source',
+    link:'https://github.com/2dust/v2rayNG/releases'
+  },
+  {
+    name:'v2rayN', os:'Windows',
+    logo:'https://raw.githubusercontent.com/2dust/v2rayN/master/v2rayN/Resources/Img/256.png',
+    color:'#2196F3',
+    dfa:'کلاینت قدرتمند ویندوز — رابط ساده',
+    den:'Powerful Windows client — simple interface',
+    link:'https://github.com/2dust/v2rayN/releases'
+  },
+  {
+    name:'Hiddify', os:'Android / iOS / Win / Mac',
+    logo:'https://avatars.githubusercontent.com/u/125414727',
+    color:'#9C27B0',
+    dfa:'رابط کاربری زیبا — پشتیبانی از همه پلتفرم‌ها',
+    den:'Beautiful UI — supports all platforms',
+    link:'https://github.com/hiddify/hiddify-next/releases'
+  },
+  {
+    name:'Nekobox', os:'Android',
+    logo:'https://avatars.githubusercontent.com/u/98933529',
+    color:'#FF5722',
+    dfa:'کلاینت پیشرفته با هسته sing-box',
+    den:'Advanced client with sing-box core',
+    link:'https://github.com/MatsuriDayo/NekoBoxForAndroid/releases'
+  },
+  {
+    name:'Streisand', os:'iOS / macOS',
+    logo:'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7d/56/a7/7d56a7f4-fe1b-1a7f-2a3c-3ea28b7ed9d8/AppIcon-0-0-1x_U007emarketing-0-5-0-85-220.png/246x0w.webp',
+    color:'#00BCD4',
+    dfa:'بهترین کلاینت رایگان برای اپل',
+    den:'Best free client for Apple devices',
+    link:'https://apps.apple.com/app/streisand/id6450534064'
+  },
+  {
+    name:'Shadowrocket', os:'iOS',
+    logo:'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/46/1e/08/461e08c4-2d0b-6f6f-2ad7-3e3f9c8e0c48/AppIcon-0-0-1x_U007emarketing-0-7-0-0-85-220.png/246x0w.webp',
+    color:'#FF9800',
+    dfa:'قدرتمندترین کلاینت پولی iOS',
+    den:'Most powerful paid iOS client',
+    link:'https://apps.apple.com/app/shadowrocket/id932747118'
+  },
+];
+
+/* ═══════ i18n ═══════ */
+const T={
+  fa:{
+    verifying:'در حال اعتبارسنجی...',auth_ok:'هویت تأیید شد ✓',
+    hi:'سلام',status:'وضعیت حساب',active:'فعال',
+    total:'حجم کل',rem:'باقی‌مانده',exp:'انقضا',devs:'دستگاه',days:'روز مانده',
+    svcs:'سرویس‌ها',no_svc:'سرویسی ندارید',no_svc_d:'برای خرید وارد بخش خرید شوید',
+    buy:'خرید سرویس',sel_plan:'انتخاب پلن',custom:'حجم دلخواه',
+    cust_d:'هر گیگ ۱۴ هزار تومان',gb_in:'تعداد گیگابایت',price:'قیمت نهایی',
+    proceed:'ادامه و پرداخت',pay_title:'پرداخت کارت‌به‌کارت',
+    pay_d:'مبلغ را به شماره کارت زیر واریز کنید:',copy_card:'کپی شماره کارت',
+    copied:'کپی شد!',after_pay:'پس از پرداخت، رسید را در ربات ارسال کنید',
+    send_rec:'📨 ارسال رسید در ربات',support:'پشتیبانی',contact:'تماس با پشتیبانی',
+    send_tg:'ارسال پیام تلگرام',sup_id:'آیدی پشتیبانی',tutorial:'آموزش اتصال',
+    apps_t:'برنامه‌های قابل استفاده',dl:'دانلود',admin_t:'پنل مدیریت',
+    users:'کاربران',pays:'پرداخت‌ها',add_u:'افزودن کاربر',add_s:'افزودن سرویس',
+    confirm:'تأیید',reject:'رد',s_name:'نام سرویس',tot_gb:'حجم کل (گیگ)',
+    exp_d:'تاریخ انقضا',dev_c:'تعداد دستگاه',save:'ذخیره',
+    tg_id:'شناسه تلگرام',pending:'در انتظار',confirmed:'تأیید شده',rejected:'رد شده',
+    usage:'مصرف',gb:'گیگ',mb:'مگ',plan:'پلن',popular:'⭐ پرفروش',
+    low:'حجم کم',month:'یک ماهه · نامحدود دستگاه',
+    card_h:'به نام: رضا احمدی',card_l:'شماره کارت',act_s:'سرویس فعال',
+    copy_cfg:'کپی لینک کانفیگ',copy_sub:'کپی لینک سابسکریپشن',
+    cfg_copied:'لینک کانفیگ کپی شد',sub_copied:'لینک ساب کپی شد',
+    cfg_title:'لینک‌های اتصال',
+    ref_title:'همکاری در فروش',ref_desc:'دوستانت رو دعوت کن و از هر خرید کمیسیون بگیر!',
+    ref_btn:'شروع همکاری',ref_contact:'برای اطلاعات بیشتر با پشتیبانی صحبت کنید.',
+    toman:'تومان',
+    test_title:'سرویس تست رایگان 🎁',
+    test_desc:'۲۰۰ مگابایت · ۳ روزه · فقط یک‌بار برای هر کاربر',
+    test_btn:'دریافت سرویس تست',
+    test_used:'قبلاً دریافت کردید ✓',
+    test_loading:'در حال ارسال...',
+    test_ok:'کانفیگ تست دریافت شد! ✅',
+    test_copy:'کپی کانفیگ تست',
+    test_validity:'اعتبار: ۳ روز · ۲۰۰ مگابایت · ۱ دستگاه',
+  },
+  en:{
+    verifying:'Verifying identity...',auth_ok:'Identity verified ✓',
+    hi:'Hello',status:'Account Status',active:'Active',
+    total:'Total',rem:'Remaining',exp:'Expiry',devs:'Devices',days:'days left',
+    svcs:'Services',no_svc:'No Services',no_svc_d:'Go to Buy to get a service',
+    buy:'Buy Service',sel_plan:'Select Plan',custom:'Custom Volume',
+    cust_d:'14,000 Toman per GB',gb_in:'Gigabytes',price:'Total Price',
+    proceed:'Proceed to Payment',pay_title:'Card to Card Payment',
+    pay_d:'Transfer the amount to the card below:',copy_card:'Copy Card Number',
+    copied:'Copied!',after_pay:'After payment, send receipt to the bot',
+    send_rec:'📨 Send Receipt in Bot',support:'Support',contact:'Contact Support',
+    send_tg:'Send Telegram Message',sup_id:'Support ID',tutorial:'Connection Tutorial',
+    apps_t:'Compatible Apps',dl:'Download',admin_t:'Admin Panel',
+    users:'Users',pays:'Payments',add_u:'Add User',add_s:'Add Service',
+    confirm:'Confirm',reject:'Reject',s_name:'Service Name',tot_gb:'Total (GB)',
+    exp_d:'Expiry Date',dev_c:'Devices',save:'Save',
+    tg_id:'Telegram ID',pending:'Pending',confirmed:'Confirmed',rejected:'Rejected',
+    usage:'Usage',gb:'GB',mb:'MB',plan:'Plan',popular:'⭐ Popular',
+    low:'Low Data',month:'1 Month · Unlimited Devices',
+    card_h:'Name: Reza Ahmadi',card_l:'Card Number',act_s:'Active Services',
+    copy_cfg:'Copy Config Link',copy_sub:'Copy Subscription Link',
+    cfg_copied:'Config link copied!',sub_copied:'Subscription link copied!',
+    cfg_title:'Connection Links',
+    ref_title:'Referral Program',ref_desc:'Invite friends and earn commission on every purchase!',
+    ref_btn:'Start Earning',ref_contact:'Contact support for more details.',
+    toman:'Toman',
+    test_title:'Free Test Service 🎁',
+    test_desc:'200 MB · 3 days · Once per user',
+    test_btn:'Get Free Test',
+    test_used:'Already claimed ✓',
+    test_loading:'Sending...',
+    test_ok:'Test config received! ✅',
+    test_copy:'Copy Test Config',
+    test_validity:'Valid: 3 days · 200 MB · 1 device',
+  }
+};
+const t=k=>T[S.lang][k]||k;
+
+/* ═══════ UTILS ═══════ */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const fmtB=mb=>mb>=1024?(mb/1024).toFixed(1)+' '+t('gb'):mb.toFixed(0)+' '+t('mb');
+const fmtD=ds=>{
+  const d=new Date(ds);
+  if(S.lang==='fa'){const m=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];return d.getDate()+' '+m[d.getMonth()];}
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+};
+const fmtP=n=>S.lang==='fa'?n.toLocaleString('fa-IR')+' تومان':n.toLocaleString()+' Toman';
+const uName=()=>S.user?[S.user.first_name,S.user.last_name].filter(Boolean).join(' '):'کاربر';
+const uInit=()=>uName().charAt(0)||'?';
+const isAdmin=()=>S.user&&ADMIN_IDS.includes(String(S.user.id));
+
+/* ═══════ TOAST ═══════ */
+function toast(msg,icon='✅'){
+  document.getElementById('tm').textContent=msg;
+  document.getElementById('ti').textContent=icon;
+  const el=document.getElementById('toast');
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2600);
+}
+
+/* ═══════ RIPPLE ═══════ */
+function rpl(btn,e){
+  const r=document.createElement('span'); r.className='rip';
+  const rc=btn.getBoundingClientRect();
+  const sz=Math.max(rc.width,rc.height);
+  r.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX-rc.left-sz/2}px;top:${e.clientY-rc.top-sz/2}px`;
+  btn.appendChild(r); setTimeout(()=>r.remove(),650);
+}
+
+/* ═══════ COUNT-UP ═══════ */
+function countUp(el,target,suffix='',dur=750){
+  if(!el)return;
+  const isF=String(target).includes('.');
+  const t0=performance.now();
+  const up=now=>{
+    const p=Math.min((now-t0)/dur,1);
+    const e2=1-Math.pow(1-p,3);
+    el.textContent=(isF?(e2*target).toFixed(1):Math.round(e2*target))+suffix;
+    if(p<1)requestAnimationFrame(up);
+  };
+  requestAnimationFrame(up);
+}
+
+/* ═══════ THEME / LANG ═══════ */
+function toggleTheme(){
+  S.dark=!S.dark;
+  document.documentElement.classList.toggle('dark',S.dark);
+  document.documentElement.classList.toggle('light',!S.dark);
+  document.getElementById('theme-btn').textContent=S.dark?'🌙':'☀️';
+}
+function toggleLang(){
+  S.lang=S.lang==='fa'?'en':'fa';
+  const dir=S.lang==='fa'?'rtl':'ltr';
+  document.documentElement.setAttribute('lang',S.lang);
+  document.documentElement.setAttribute('dir',dir);
+  document.getElementById('lang-btn').textContent=S.lang==='fa'?'EN':'FA';
+  document.querySelectorAll('[data-fa]').forEach(el=>el.textContent=el.getAttribute('data-'+S.lang));
+  renderScreen();
+}
+
+/* ═══════ NAV ═══════ */
+function navigate(scr){
+  if(S.screen===scr)return;
+  S.screen=scr;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const el=document.getElementById('screen-'+scr);
+  el.classList.add('active');
+  el.style.animation='fadeUp .38s cubic-bezier(.22,1,.36,1)';
+  setTimeout(()=>el.style.animation='',400);
+  document.getElementById('nav-'+scr).classList.add('active');
+  renderScreen();
+}
+function renderScreen(){
+  ({dashboard:renderDash,buy:renderBuy,services:renderSvcs,support:renderSupport})[S.screen]?.();
+}
+
+/* ═══════ TELEGRAM AUTH ═══════ */
+async function initAuth(){
+  const tg=window.Telegram?.WebApp;
+  if(tg?.initData){
+    tg.ready(); tg.expand(); tg.enableClosingConfirmation?.();
+    document.getElementById('auth-msg').textContent=t('verifying');
+    const ok=await verifyBackend(tg.initData);
+    S.authOk=ok;
+    S.user=tg.initDataUnsafe?.user||mockUser();
+    document.getElementById('auth-msg').textContent=t('auth_ok');
+    if(tg.colorScheme==='light'){S.dark=false;document.documentElement.classList.replace('dark','light');document.getElementById('theme-btn').textContent='☀️';}
+    await sleep(500);
+  } else {
+    S.user=mockUser(); S.authOk=false; await sleep(600);
+  }
+  S.services=MOCK_SVC;
+  document.getElementById('auth-screen').classList.add('done');
+  showWelcome();
+}
+
+async function verifyBackend(initData){
+  try{
+    dbg('AUTH','Sending initData to backend for HMAC validation');
+    const r=await fetch(`${API_BASE}/api/auth/telegram`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData}),signal:AbortSignal.timeout(4000)});
+    const d=await r.json();
+    if(d.ok&&d.user){
+      S.user=d.user;
+      dbg('AUTH','✅ Backend verified user: '+d.user.first_name);
+      return true;
+    }
+    dbg('AUTH','Backend rejected initData','warn');
+    return false;
+  }catch(e){
+    dbg('AUTH','Backend unreachable — '+e.message,'warn');
+    return false;
+  }
+}
+function mockUser(){return{id:'123456789',first_name:'محمد',last_name:'مدی',username:'ali_mohammadi'};}
+
+/* ═══════ WELCOME SPLASH ═══════ */
+function showWelcome(){
+  const sp=document.getElementById('welcome-splash');
+  sp.style.display='flex';
+  // typing animation restart
+  const tw=document.getElementById('typing-text');
+  tw.style.animation='none'; tw.offsetHeight; // reflow
+  tw.style.animation='typing 2.8s steps(28,end) forwards, blink .75s step-end 2.8s 4';
+  setTimeout(()=>{
+    sp.classList.add('hide');
+    setTimeout(()=>{
+      sp.style.display='none';
+      sp.classList.remove('hide');
+      bootApp();
+    },450);
+  },3600);
+}
+
+function bootApp(){
+  document.getElementById('main-app').style.display='block';
+  if(!S.authOk) setTimeout(()=>toast(' حالت تست','🔧'),600);
+  renderDash();
+}
+
+/* ══════════════════════════════
+   DASHBOARD
+══════════════════════════════ */
+function renderDash(){
+  const el=document.getElementById('screen-dashboard');
+  const totRem=S.services.reduce((a,s)=>a+s.rem_mb,0);
+  const totAll=S.services.reduce((a,s)=>a+s.total_gb*1024,0);
+  const pct=totAll?Math.round(totRem/totAll*100):0;
+  const totDev=S.services.reduce((a,s)=>a+s.devices,0);
+
+  el.innerHTML=`
+  <div style="padding-top:4px">
+
+    <!-- HERO -->
+    <div style="background:linear-gradient(135deg,#003D80,#0066CC,#2E8FE8);border-radius:24px;padding:22px;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(0,102,204,.45)" class="animate-glow animate-fadeUp">
+      <div class="orb" style="width:200px;height:200px;background:rgba(255,255,255,.07);top:-60px;right:-50px;animation:orb 9s ease-in-out infinite"></div>
+      <div class="orb" style="width:140px;height:140px;background:rgba(255,255,255,.05);bottom:-50px;left:-30px;animation:orb 13s ease-in-out infinite reverse"></div>
+      <div style="position:relative;z-index:1">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div style="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;flex-shrink:0">${uInit()}</div>
+          <div style="color:#fff;flex:1">
+            <p style="font-size:12px;opacity:.75;margin-bottom:1px">${t('hi')}،</p>
+            <p style="font-size:18px;font-weight:800">${uName()}</p>
+          </div>
+          ${isAdmin()?`<button onclick="openAdmin()" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:7px 13px;font-size:11px;font-weight:700;color:#fff;cursor:pointer;white-space:nowrap;font-family:'YekanBakh',sans-serif" onmousedown="this.style.transform='scale(.93)'" onmouseup="this.style.transform=''">⚙️ Admin</button>`:''}
+        </div>
+        <p style="color:rgba(255,255,255,.65);font-size:11px;margin-bottom:4px">@${S.user?.username||'user'} · ID: ${S.user?.id||'—'}</p>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:16px">
+          <span style="width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 6px #4ADE80;display:inline-block"></span>
+          <span style="color:rgba(255,255,255,.85);font-size:13px;font-weight:600">${t('status')}: ${t('active')}</span>
+        </div>
+        <div style="height:8px;border-radius:100px;background:rgba(255,255,255,.2);overflow:hidden;margin-bottom:8px">
+          <div style="--bar-w:${pct}%;height:100%;border-radius:100px;background:rgba(255,255,255,.85)" class="prog-fill" id="hero-bar"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:rgba(255,255,255,.75);font-size:12px">
+          <span>${t('rem')}: <strong style="color:#fff" id="h-rem">—</strong></span>
+          <span id="h-pct">${pct}%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px" class="animate-fu1">
+      ${[
+        {v:S.services.length,l:t('svcs'),id:'s0'},
+        {v:0,l:t('rem'),id:'s1'},
+        {v:S.services[0]?.days||0,l:t('days'),id:'s2'},
+        {v:totDev,l:t('devs'),id:'s3'},
+      ].map(x=>`
+      <div class="c1" style="border-radius:18px;padding:14px;text-align:center">
+        <p style="font-size:20px;font-weight:800;background:linear-gradient(135deg,var(--t1),var(--ocean-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent" id="${x.id}">—</p>
+        <p style="font-size:11px;color:var(--t3);margin-top:3px;font-weight:500">${x.l}</p>
+      </div>`).join('')}
+    </div>
+
+    <!-- SECTION -->
+    <p style="font-size:11px;font-weight:700;color:var(--t2);letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px" class="animate-fu2">
+      <span style="width:6px;height:6px;border-radius:50%;background:var(--ocean-l);display:inline-block"></span>
+      ${t('svcs')}
+    </p>
+
+    ${S.services.map((s,i)=>svcCard(s,i,true)).join('')}
+
+    <button onclick="navigate('buy')" class="rpl animate-fu5"
+      style="width:100%;margin-top:6px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#003D80,#0066CC,#2E8FE8);color:#fff;font-size:14px;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,102,204,.4);display:flex;align-items:center;justify-content:center;gap:8px;font-family:'YekanBakh',sans-serif"
+      onmousedown="this.style.transform='scale(.97)'" onmouseup="this.style.transform=''"
+      onclick="rpl(this,event);navigate('buy')">
+      ➕ ${t('buy')}
+    </button>
+  </div>`;
+
+  // count-ups
+  setTimeout(()=>{
+    const r=S.services.reduce((a,s)=>a+s.rem_mb,0);
+    countUp(document.getElementById('s0'),S.services.length);
+    if(r>=1024)countUp(document.getElementById('s1'),r/1024,' '+t('gb'));
+    else countUp(document.getElementById('s1'),r,' '+t('mb'));
+    countUp(document.getElementById('s2'),S.services[0]?.days||0);
+    countUp(document.getElementById('s3'),totDev);
+    document.getElementById('h-rem').textContent=fmtB(r);
+    // trigger progress bar
+    setTimeout(()=>{
+      const bar=document.getElementById('hero-bar');
+      if(bar)bar.style.width=pct+'%';
+    },100);
+  },250);
+}
+
+/* ── Service Card ── */
+function svcCard(s,i,compact=false){
+  const tot=s.total_gb*1024, used=tot-s.rem_mb;
+  const pct=Math.round(s.rem_mb/tot*100), low=s.rem_mb<=200;
+  const delays=['.21s','.28s','.35s','.42s'];
+  return `
+  <div class="c1" style="border-radius:22px;padding:18px;margin-bottom:12px;transition:transform .2s;animation:fadeUp .45s ${delays[i]||'.42s'} cubic-bezier(.22,1,.36,1) both"
+    onmousedown="this.style.transform='scale(.99)'" onmouseup="this.style.transform=''">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+      <div>
+        <p style="font-size:16px;font-weight:800;margin-bottom:3px">${s.name}</p>
+        <p style="font-size:11px;color:var(--t3)">${t('exp')}: ${fmtD(s.exp)} · ${s.days} ${t('days')}</p>
+      </div>
+      <span style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;background:${low?'rgba(239,68,68,.12)':'rgba(16,185,129,.12)'};color:${low?'#F87171':'#34D399'}">
+        ${low?'⚠️ '+t('low'):'● '+t('active')}
+      </span>
+    </div>
+    <div style="height:8px;border-radius:100px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:8px">
+      <div style="--bar-w:${pct}%;height:100%;border-radius:100px;background:${low?'linear-gradient(90deg,#DC2626,#EF4444)':'linear-gradient(90deg,#0369A1,#22D3EE)'}" class="prog-fill" id="bar-${s.id}"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--t3);margin-bottom:${compact?'0':'14px'}">
+      <span>${t('rem')}: <strong style="color:${low?'#F87171':'#22D3EE'}">${fmtB(s.rem_mb)}</strong></span>
+      <span>${t('total')}: ${s.total_gb}${t('gb')}</span>
+    </div>
+    ${!compact?`
+    <!-- Stats row -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
+      ${[[s.total_gb+t('gb'),t('total')],[fmtB(used),t('usage')],[s.devices,t('devs')]].map(([v,l])=>`
+      <div class="c2" style="border-radius:12px;padding:10px;text-align:center">
+        <p style="font-size:13px;font-weight:700">${v}</p>
+        <p style="font-size:10px;color:var(--t3);margin-top:2px">${l}</p>
+      </div>`).join('')}
+    </div>
+    <!-- Config / Sub links -->
+    <p style="font-size:11px;font-weight:700;color:var(--t2);letter-spacing:.6px;text-transform:uppercase;margin-bottom:8px">${t('cfg_title')}</p>
+    <div class="cfg-box" style="margin-bottom:8px" onclick="copyCfg('${s.id}','config')" title="${t('copy_cfg')}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:10px;font-weight:700;color:var(--ocean-l);font-family:'YekanBakh',sans-serif">🔗 Config</span>
+        <span style="font-size:10px;color:var(--t3);font-family:'YekanBakh',sans-serif">📋 ${t('copy_cfg')}</span>
+      </div>
+      <span style="font-size:10px;opacity:.8">${s.config.substring(0,55)}...</span>
+    </div>
+    <div class="cfg-box" onclick="copyCfg('${s.id}','sub')" title="${t('copy_sub')}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:10px;font-weight:700;color:var(--teal-l);font-family:'YekanBakh',sans-serif">📡 Subscription</span>
+        <span style="font-size:10px;color:var(--t3);font-family:'YekanBakh',sans-serif">📋 ${t('copy_sub')}</span>
+      </div>
+      <span style="font-size:10px;opacity:.8">${s.sub.substring(0,55)}...</span>
+    </div>`:''}
+  </div>`;
+}
+
+function copyCfg(id,type){
+  const svc=S.services.find(s=>s.id==id);
+  if(!svc)return;
+  const txt=type==='config'?svc.config:svc.sub;
+  navigator.clipboard?.writeText(txt).catch(()=>{});
+  toast(type==='config'?t('cfg_copied'):t('sub_copied'),'📋');
+}
+
+/* ══════════════════════════════
+   BUY
+══════════════════════════════ */
+function renderBuy(){
+  const el=document.getElementById('screen-buy');
+  if(S.selPlan){renderPay(el);return;}
+  // بررسی استفاده تست قبلی
+  checkTestUsed();
+  dbg('RENDER_BUY',{screen:'buy',testUsed:S.testUsed,lang:S.lang});
+
+  el.innerHTML=`
+  <div style="padding-top:4px">
+    <p style="font-size:21px;font-weight:900;margin-bottom:3px" class="animate-fadeUp">${t('buy')}</p>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:20px" class="animate-fu1">${t('sel_plan')}</p>
+
+    <!-- ── TEST SERVICE CARD ── -->
+    ${!S.testUsed ? `
+    <div style="background:linear-gradient(135deg,rgba(0,102,204,.2),rgba(8,145,178,.12));border:1.5px solid rgba(0,102,204,.4);border-radius:22px;padding:18px;margin-bottom:16px;position:relative;overflow:hidden;animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both">
+      <div style="position:absolute;top:-30px;left:-20px;width:120px;height:120px;background:radial-gradient(circle,rgba(0,102,204,.3),transparent);filter:blur(30px);pointer-events:none"></div>
+      <div style="position:relative;z-index:1">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <div style="width:42px;height:42px;border-radius:14px;background:rgba(0,102,204,.2);border:1px solid rgba(0,102,204,.35);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🎁</div>
+          <div style="flex:1">
+            <p style="font-size:15px;font-weight:800">${t('test_title')}</p>
+            <p style="font-size:11px;color:var(--t2);margin-top:2px">${t('test_desc')}</p>
+          </div>
+          <span style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;background:rgba(0,102,204,.2);color:var(--ocean-l);border:1px solid rgba(0,102,204,.3);white-space:nowrap">رایگان</span>
+        </div>
+        <button id="btn-test" onclick="requestTestService()" class="rpl"
+          style="width:100%;padding:12px;border-radius:14px;background:linear-gradient(135deg,#003D80,#0066CC,#2E8FE8);color:#fff;font-size:13px;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'YekanBakh',sans-serif;box-shadow:0 6px 18px rgba(0,102,204,.35);transition:transform .2s"
+          onmousedown="this.style.transform='scale(.97)'" onmouseup="this.style.transform=''"
+          onclick="rpl(this,event)">
+          🎁 ${t('test_btn')}
+        </button>
+      </div>
+    </div>` : `
+    <!-- نمایش کانفیگ تست پس از دریافت -->
+    <div style="background:rgba(16,185,129,.08);border:1.5px solid rgba(16,185,129,.3);border-radius:22px;padding:18px;margin-bottom:16px;animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <div style="width:42px;height:42px;border-radius:14px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">✅</div>
+        <div>
+          <p style="font-size:14px;font-weight:700">${t('test_ok')}</p>
+          <p style="font-size:11px;color:var(--t3);margin-top:2px">${t('test_validity')}</p>
+        </div>
+      </div>
+      <!-- کانفیگ تست -->
+      <div id="test-cfg-box" class="cfg-box" onclick="copyTestConfig()" style="border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.06)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span style="font-size:10px;font-weight:700;color:#34D399;font-family:'YekanBakh',sans-serif">🔗 Test Config</span>
+          <span style="font-size:10px;color:var(--t3);font-family:'YekanBakh',sans-serif">📋 ${t('test_copy')}</span>
+        </div>
+        <span style="font-size:10px;opacity:.8">${TEST_CONFIG.substring(0,60)}...</span>
+      </div>
+      <p style="font-size:11px;color:var(--t3);margin-top:8px;text-align:center">${t('test_used')}</p>
+    </div>`}
+
+    <!-- خط جدا کننده -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+      <div style="flex:1;height:1px;background:var(--border)"></div>
+      <span style="font-size:11px;color:var(--t3);white-space:nowrap">${S.lang==='fa'?'یا پلن دائم بخر':'or buy a plan'}</span>
+      <div style="flex:1;height:1px;background:var(--border)"></div>
+    </div>
+
+    ${PLANS.map((p,i)=>`
+    <div class="plan-c" id="pc-${p.id}" onclick="selPlan(${p.id})" style="margin-bottom:10px;animation:fadeUp .45s ${.07+i*.07}s cubic-bezier(.22,1,.36,1) both">
+      ${p.pop?`<span class="pop">${t('popular')}</span>`:''}
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div><p style="font-size:22px;font-weight:900">${p.gb} GB</p><p style="font-size:12px;color:var(--t3);margin-top:2px">${t('month')}</p></div>
+        <div style="text-align:end"><p style="font-size:14px;font-weight:700;color:var(--ocean-l)">${fmtP(p.price)}</p><p style="font-size:11px;color:var(--t3);margin-top:2px">${Math.round(p.price/p.gb/1000)}K/${t('gb')}</p></div>
+        <div id="chk-${p.id}" style="width:22px;height:22px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:4px;transition:all .2s">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20,6 9,17 4,12"/></svg>
+        </div>
+      </div>
+    </div>`).join('')}
+    <!-- custom -->
+    <div class="c1" style="border-radius:22px;padding:18px;margin-bottom:20px;border-style:dashed;animation:fadeUp .45s .35s cubic-bezier(.22,1,.36,1) both">
+      <p style="font-size:15px;font-weight:800;margin-bottom:4px">📦 ${t('custom')}</p>
+      <p style="font-size:12px;color:var(--t3);margin-bottom:14px">${t('cust_d')}</p>
+      <div style="margin-bottom:12px">
+        <label style="display:block;font-size:12px;font-weight:600;color:var(--t2);margin-bottom:6px">${t('gb_in')} (GB)</label>
+        <input type="number" id="cgb" value="${S.custGB}" min="1" max="500" class="inp" style="width:100%;border-radius:12px;padding:11px 14px;font-size:14px" oninput="S.custGB=+this.value;document.getElementById('cpr').textContent=fmtP(S.custGB*14000)">
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;color:var(--t3)">${t('price')}</span>
+        <span id="cpr" style="font-size:16px;font-weight:800;color:var(--ocean-l)">${fmtP(S.custGB*14000)}</span>
+      </div>
+    </div>
+    <button onclick="doProceed()" class="rpl animate-fu4"
+      style="width:100%;padding:15px;border-radius:18px;background:linear-gradient(135deg,#003D80,#0066CC,#2E8FE8);color:#fff;font-size:14px;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,102,204,.4);display:flex;align-items:center;justify-content:center;gap:8px;font-family:'YekanBakh',sans-serif"
+      onmousedown="this.style.transform='scale(.97)'" onmouseup="this.style.transform=''"
+      onclick="rpl(this,event)">
+      ${t('proceed')} →
+    </button>
+  </div>`;
+}
+
+function selPlan(id){
+  PLANS.forEach(p=>{
+    const c=document.getElementById('pc-'+p.id),k=document.getElementById('chk-'+p.id);
+    if(!c||!k)return;
+    if(p.id===id){c.classList.add('sel');k.style.background='var(--ocean)';k.style.borderColor='var(--ocean)';k.querySelector('svg').style.stroke='#fff';}
+    else{c.classList.remove('sel');k.style.background='';k.style.borderColor='';k.querySelector('svg').style.stroke='';}
+  });
+  S.activePlan=id;
+}
+function doProceed(){
+  S.selPlan=S.activePlan?PLANS.find(p=>p.id===S.activePlan):{gb:'custom',gb_count:S.custGB,price:S.custGB*14000};
+  renderBuy();
+}
+function renderPay(el){
+  const p=S.selPlan, lbl=p.gb==='custom'?p.gb_count+'GB':p.gb+'GB';
+  el.innerHTML=`
+  <div style="padding-top:4px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px" class="animate-fadeUp">
+      <button onclick="S.selPlan=null;S.activePlan=null;renderBuy();" class="c1" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0" onmousedown="this.style.transform='scale(.9)'" onmouseup="this.style.transform=''">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      </button>
+      <p style="font-size:18px;font-weight:800">${t('pay_title')}</p>
+    </div>
+    <div class="c1" style="border-radius:20px;padding:18px;border-color:rgba(0,102,204,.35);background:rgba(0,102,204,.08);margin-bottom:14px" class="animate-fu1">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:12px;color:var(--t3)">${t('plan')}</span><span style="font-weight:700;color:var(--ocean-l)">${lbl}</span></div>
+      <div style="height:1px;background:var(--border);margin-bottom:12px"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:var(--t3)">${t('price')}</span><span style="font-size:22px;font-weight:900;color:var(--ocean-l)">${fmtP(p.price)}</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--t2);text-align:center;margin-bottom:12px">${t('pay_d')}</p>
+    <div style="border-radius:20px;border:1.5px solid rgba(0,102,204,.4);padding:20px;text-align:center;margin-bottom:12px;background:rgba(0,102,204,.06)">
+      <p style="font-size:11px;color:var(--t3);margin-bottom:6px">${t('card_l')}</p>
+      <p class="cardnum" style="font-size:19px;font-weight:700;margin-bottom:6px">${CARD_NUM}</p>
+      <p style="font-size:12px;color:var(--t3)">${t('card_h')}</p>
+    </div>
+    <button onclick="copyCard()" class="rpl c1" style="width:100%;padding:13px;border-radius:16px;font-size:13px;font-weight:700;cursor:pointer;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;color:var(--t1);font-family:'YekanBakh',sans-serif" onmousedown="this.style.transform='scale(.97)'" onmouseup="this.style.transform=''" onclick="rpl(this,event);copyCard()">
+      📋 ${t('copy_card')}
+    </button>
+    <div style="border-radius:18px;border:1px solid rgba(245,158,11,.3);background:rgba(245,158,11,.08);padding:14px;text-align:center;margin-bottom:16px">
+      <p style="font-size:13px;font-weight:600;color:#FBBF24;line-height:1.7">${t('after_pay')}</p>
+    </div>
+    <a href="${BOT_LINK}" target="_blank" class="rpl" style="width:100%;padding:15px;border-radius:18px;background:linear-gradient(135deg,#229ED9,#0088CC);color:#fff;font-size:14px;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(34,158,217,.35);display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-family:'YekanBakh',sans-serif" onmousedown="this.style.transform='scale(.97)'" onmouseup="this.style.transform=''">
+      ${t('send_rec')}
+    </a>
+  </div>`;
+}
+function copyCard(){navigator.clipboard?.writeText(CARD_NUM.replace(/\s/g,'')).catch(()=>{});toast(t('copied'),'📋');}
+
+/* ══════════════════════════════
+   SERVICES
+══════════════════════════════ */
+function renderSvcs(){
+  const el=document.getElementById('screen-services');
+  if(!S.services.length){
+    el.innerHTML=`<div style="text-align:center;padding:60px 20px"><p style="font-size:48px;margin-bottom:12px">📦</p><p style="font-size:17px;font-weight:700;margin-bottom:6px">${t('no_svc')}</p><p style="font-size:13px;color:var(--t3)">${t('no_svc_d')}</p><button onclick="navigate('buy')" style="margin-top:20px;padding:12px 28px;border-radius:16px;background:linear-gradient(135deg,#003D80,#2E8FE8);color:#fff;font-size:14px;font-weight:700;border:none;cursor:pointer;font-family:'YekanBakh',sans-serif">${t('buy')}</button></div>`;
+    return;
+  }
+  el.innerHTML=`
+  <div style="padding-top:4px">
+    <p style="font-size:21px;font-weight:900;margin-bottom:3px" class="animate-fadeUp">${t('svcs')}</p>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:20px" class="animate-fu1">${S.services.length} ${t('act_s')}</p>
+    ${S.services.map((s,i)=>svcCard(s,i,false)).join('')}
+    <button onclick="navigate('buy')" class="rpl" style="width:100%;margin-top:4px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#003D80,#0066CC,#2E8FE8);color:#fff;font-size:14px;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,102,204,.4);display:flex;align-items:center;justify-content:center;gap:8px;font-family:'YekanBakh',sans-serif" onmousedown="this.style.transform='scale(.97)'" onmouseup="this.style.transform=''">➕ ${t('buy')}</button>
+  </div>`;
+  // trigger progress bars
+  setTimeout(()=>{
+    S.services.forEach(s=>{
+      const bar=document.getElementById('bar-'+s.id);
+      if(bar){const pct=Math.round(s.rem_mb/(s.total_gb*1024)*100);bar.style.width=pct+'%';}
+    });
+  },150);
+}
+
+/* ══════════════════════════════
+   SUPPORT
+══════════════════════════════ */
+function renderSupport(){
+  const el=document.getElementById('screen-support');
+  el.innerHTML=`
+  <div style="padding-top:4px">
+    <p style="font-size:21px;font-weight:900;margin-bottom:3px" class="animate-fadeUp">${t('support')}</p>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:20px" class="animate-fu1">24/7</p>
+
+    <!-- Contact items -->
+    <p style="font-size:11px;font-weight:700;color:var(--t2);letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px" class="animate-fu1">${t('contact')}</p>
+    ${[
+      {href:BOT_LINK,icon:'✈️',bg:'#229ED9',title:t('send_tg'),desc:BOT_LINK,act:null,lbl:''},
+      {href:null,icon:'🆔',bg:'var(--ocean)',title:t('sup_id'),desc:SUP_ID,act:'copySup()',lbl:S.lang==='fa'?'کپی':'Copy'},
+      {href:null,icon:'📖',bg:'var(--green)',title:t('tutorial'),desc:S.lang==='fa'?'راهنمای گام‌به‌گام':'Step-by-step guide',act:null,lbl:''},
+    ].map((x,i)=>`
+    <${x.href?`a href="${x.href}" target="_blank"`:`div onclick="${x.act||''}"`} class="sup-i" style="margin-bottom:10px;animation:fadeUp .45s ${.07+i*.07}s cubic-bezier(.22,1,.36,1) both" onmousedown="this.style.transform='scale(.98)'" onmouseup="this.style.transform=''">
+      <div style="width:42px;height:42px;border-radius:14px;background:${x.bg}22;border:1px solid ${x.bg}44;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${x.icon}</div>
+      <div style="flex:1;min-width:0"><p style="font-size:14px;font-weight:600">${x.title}</p><p style="font-size:12px;color:var(--t3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${x.desc}</p></div>
+      ${x.lbl?`<span style="font-size:11px;font-weight:700;color:var(--ocean-l)">${x.lbl}</span>`:'<span style="color:var(--t3);font-size:18px">›</span>'}
+    </${x.href?'a':'div'}>`).join('')}
+
+    <!-- REFERRAL -->
+    <div class="ref-card animate-fu3" style="margin-bottom:16px">
+      <div class="orb" style="width:120px;height:120px;background:radial-gradient(circle,rgba(0,102,204,.3),transparent);top:-30px;left:-20px;filter:blur(30px)"></div>
+      <div style="position:relative;z-index:1">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <span style="font-size:28px">🤝</span>
+          <div>
+            <p style="font-size:15px;font-weight:800">${t('ref_title')}</p>
+            <p style="font-size:11px;color:var(--t2);margin-top:2px">${t('ref_desc')}</p>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--t3);margin-bottom:12px">${t('ref_contact')}</p>
+        <a href="${SUP_LINK}" target="_blank" class="rpl"
+          style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:14px;background:linear-gradient(135deg,#003D80,#0066CC);color:#fff;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,102,204,.35);font-family:'YekanBakh',sans-serif"
+          onmousedown="this.style.transform='scale(.96)'" onmouseup="this.style.transform=''">
+          ✈️ ${t('ref_btn')}
+        </a>
+      </div>
+    </div>
+
+    <div style="height:1px;background:var(--border);margin:4px 0 16px"></div>
+
+    <!-- Apps -->
+    <p style="font-size:11px;font-weight:700;color:var(--t2);letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px" class="animate-fu3">${t('apps_t')}</p>
+
+    ${APPS.map((app,i)=>`
+    <div class="c1" style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;margin-bottom:10px;animation:fadeUp .45s ${.28+i*.06}s cubic-bezier(.22,1,.36,1) both">
+      <!-- Logo with fallback -->
+      <div style="width:44px;height:44px;border-radius:12px;background:${app.color}22;border:1px solid ${app.color}44;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
+        <img src="${app.logo}" alt="${app.name}" style="width:36px;height:36px;border-radius:8px;object-fit:cover"
+          onerror="this.style.display='none';this.parentNode.innerHTML='<span style=\\'font-size:22px\\'>${getAppEmoji(app.name)}</span>'">
+      </div>
+      <div style="flex:1;min-width:0">
+        <p style="font-size:14px;font-weight:700">${app.name}</p>
+        <p style="font-size:10px;font-weight:600;color:var(--ocean-l);margin-top:1px">${app.os}</p>
+        <p style="font-size:11px;color:var(--t3);margin-top:3px;line-height:1.4">${S.lang==='fa'?app.dfa:app.den}</p>
+      </div>
+      <a href="${app.link}" target="_blank" style="background:rgba(0,102,204,.12);color:var(--ocean-l);border:1px solid rgba(0,102,204,.3);border-radius:10px;padding:7px 12px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0;text-decoration:none;transition:transform .2s;font-family:'YekanBakh',sans-serif" onmousedown="this.style.transform='scale(.93)'" onmouseup="this.style.transform=''">
+        ⬇ ${t('dl')}
+      </a>
+    </div>`).join('')}
+  </div>`;
+}
+
+function getAppEmoji(name){
+  const m={v2rayNG:'🤖',v2rayN:'💻',Hiddify:'🌈',Nekobox:'📦',Streisand:'🚀',Shadowrocket:'🔮'};
+  return m[name]||'📱';
+}
+function copySup(){navigator.clipboard?.writeText(SUP_ID).catch(()=>{});toast(S.lang==='fa'?'آیدی کپی شد!':'ID Copied!','📋');}
+
+/* ══════════════════════════════
+   ADMIN
+══════════════════════════════ */
+function openAdmin(){document.getElementById('admin-panel').classList.add('open');renderAdmin();}
+function closeAdmin(){document.getElementById('admin-panel').classList.remove('open');}
+
+function renderAdmin(){
+  const el=document.getElementById('admin-content');
+  el.innerHTML=`
+  <div style="display:flex;gap:6px;background:var(--b2);border-radius:16px;padding:4px;margin-bottom:16px">
+    ${['users','services','pays'].map(tab=>`
+    <button onclick="setAdminTab('${tab}')" id="at-${tab}" style="flex:1;padding:8px;font-size:12px;font-weight:600;border-radius:12px;border:none;cursor:pointer;transition:all .2s;background:${S.adminTab===tab?'var(--card)':'transparent'};color:${S.adminTab===tab?'var(--ocean-l)':'var(--t3)'};box-shadow:${S.adminTab===tab?'0 2px 8px rgba(0,0,0,.25)':'none'};font-family:'YekanBakh',sans-serif">
+      ${tab==='users'?t('users'):tab==='services'?t('svcs'):t('pays')}
+    </button>`).join('')}
+  </div>
+  <div id="admin-tab"></div>`;
+  renderAdminTab();
+}
+
+function setAdminTab(tab){
+  S.adminTab=tab;
+  ['users','services','pays'].forEach(t=>{
+    const el=document.getElementById('at-'+t);
+    if(!el)return;
+    el.style.background=t===tab?'var(--card)':'transparent';
+    el.style.color=t===tab?'var(--ocean-l)':'var(--t3)';
+    el.style.boxShadow=t===tab?'0 2px 8px rgba(0,0,0,.25)':'none';
+  });
+  renderAdminTab();
+}
+
+function renderAdminTab(){
+  const el=document.getElementById('admin-tab');
+  if(!el)return;
+  if(S.adminTab==='users'){
+    el.innerHTML=`
+    <button onclick="showAddUserForm()" class="rpl" style="width:100%;padding:13px;border-radius:16px;background:linear-gradient(135deg,#003D80,#2E8FE8);color:#fff;font-size:13px;font-weight:700;border:none;cursor:pointer;margin-bottom:14px;font-family:'YekanBakh',sans-serif" onmousedown="this.style.transform='scale(.97)'" onmouseup="this.style.transform=''">➕ ${t('add_u')}</button>
+    ${MOCK_USERS.map(u=>`
+    <div class="c1" style="border-radius:18px;padding:14px 16px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><p style="font-size:14px;font-weight:700">${u.name}</p><p style="font-size:11px;color:var(--t3);margin-top:2px">${u.un} · ${u.tg}</p><p style="font-size:11px;color:var(--ocean-l);margin-top:3px">${u.svcs} سرویس</p></div>
+        <div style="display:flex;gap:8px">
+          <button onclick="showAddSvcForm(${u.id},'${u.name}')" style="border:1px solid rgba(0,102,204,.4);color:var(--ocean-l);font-size:11px;font-weight:700;padding:6px 12px;border-radius:10px;background:transparent;cursor:pointer;font-family:'YekanBakh',sans-serif">+ سرویس</button>
+          <button onclick="toast('در دست توسعه','ℹ️')" style="width:32px;height:32px;border-radius:10px;background:var(--card2);border:1px solid var(--border);cursor:pointer">✏️</button>
+        </div>
+      </div>
+    </div>`).join('')}`;
+  } else if(S.adminTab==='services'){
+    el.innerHTML=S.services.map(s=>{
+      const pct=Math.round(s.rem_mb/(s.total_gb*1024)*100),low=s.rem_mb<=200;
+      return `
+      <div class="c1" style="border-radius:18px;padding:14px 16px;margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <p style="font-size:14px;font-weight:700">${s.name}</p>
+          <div style="display:flex;gap:8px">
+            <button onclick="toast('در دست توسعه','ℹ️')" style="width:32px;height:32px;border-radius:10px;background:var(--card2);border:1px solid var(--border);cursor:pointer">✏️</button>
+            <button onclick="toast('سرویس حذف شد','🗑️')" style="width:32px;height:32px;border-radius:10px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);cursor:pointer;color:#F87171">🗑️</button>
+          </div>
+        </div>
+        <div style="height:6px;border-radius:100px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:6px">
+          <div style="width:${pct}%;height:100%;border-radius:100px;background:${low?'linear-gradient(90deg,#DC2626,#EF4444)':'linear-gradient(90deg,#0369A1,#22D3EE)'}"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--t3)">
+          <span>${fmtB(s.rem_mb)} / ${s.total_gb}GB</span><span>${s.days} ${t('days')}</span>
+        </div>
+      </div>`;
+    }).join('');
+  } else {
+    el.innerHTML=MOCK_PAYS.map(p=>`
+    <div class="c1" style="border-radius:18px;padding:14px 16px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div><p style="font-size:13px;font-weight:700">${p.user}</p><p style="font-size:11px;color:var(--t3);margin-top:2px">${p.date} · ${p.plan}</p></div>
+        <span style="font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;background:${p.status==='pending'?'rgba(245,158,11,.12)':p.status==='confirmed'?'rgba(16,185,129,.12)':'rgba(239,68,68,.12)'};color:${p.status==='pending'?'#FBBF24':p.status==='confirmed'?'#34D399':'#F87171'}">${t(p.status)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:15px;font-weight:800;color:var(--ocean-l)">${fmtP(p.amount)}</span>
+        ${p.status==='pending'?`<div style="display:flex;gap:8px">
+          <button onclick="toast('پرداخت تأیید شد ✅','✅')" style="border:1px solid rgba(16,185,129,.4);color:#34D399;font-size:11px;font-weight:700;padding:6px 12px;border-radius:10px;background:transparent;cursor:pointer;font-family:'YekanBakh',sans-serif">${t('confirm')}</button>
+          <button onclick="toast('پرداخت رد شد','❌')" style="border:1px solid rgba(239,68,68,.4);color:#F87171;font-size:11px;font-weight:700;padding:6px 12px;border-radius:10px;background:transparent;cursor:pointer;font-family:'YekanBakh',sans-serif">${t('reject')}</button>
+        </div>`:''}
+      </div>
+    </div>`).join('');
+  }
+}
+
+function showAddSvcForm(uid,uname){
+  const el=document.getElementById('admin-tab');
+  el.innerHTML=`
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+    <button onclick="setAdminTab('users')" class="c1" style="width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer">←</button>
+    <p style="font-size:15px;font-weight:700">${t('add_s')} — ${uname}</p>
+  </div>
+  ${[{l:t('s_name'),tp:'text',ph:'مثال: VPN خانه'},{l:t('tot_gb'),tp:'number',ph:'10'},{l:t('exp_d'),tp:'date',ph:''},{l:t('dev_c'),tp:'number',ph:'3'}].map(f=>`
+  <div style="margin-bottom:12px">
+    <label style="display:block;font-size:12px;font-weight:600;color:var(--t2);margin-bottom:6px">${f.l}</label>
+    <input type="${f.tp}" placeholder="${f.ph}" class="inp" style="width:100%;border-radius:12px;padding:11px 14px;font-size:14px">
+  </div>`).join('')}
+  <button onclick="toast('سرویس ایجاد شد ✅','✅');setAdminTab('services');" style="width:100%;padding:13px;border-radius:16px;background:linear-gradient(135deg,#003D80,#2E8FE8);color:#fff;font-size:13px;font-weight:700;border:none;cursor:pointer;margin-top:4px;font-family:'YekanBakh',sans-serif">💾 ${t('save')}</button>`;
+}
+
+function showAddUserForm(){
+  const el=document.getElementById('admin-tab');
+  el.innerHTML=`
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+    <button onclick="setAdminTab('users')" class="c1" style="width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer">←</button>
+    <p style="font-size:15px;font-weight:700">${t('add_u')}</p>
+  </div>
+  ${[{l:'نام کاربر',tp:'text',ph:'علی محمدی'},{l:t('tg_id'),tp:'number',ph:'123456789'},{l:'یوزرنیم',tp:'text',ph:'@username'}].map(f=>`
+  <div style="margin-bottom:12px">
+    <label style="display:block;font-size:12px;font-weight:600;color:var(--t2);margin-bottom:6px">${f.l}</label>
+    <input type="${f.tp}" placeholder="${f.ph}" class="inp" style="width:100%;border-radius:12px;padding:11px 14px;font-size:14px">
+  </div>`).join('')}
+  <button onclick="toast('کاربر اضافه شد ✅','✅');setAdminTab('users');" style="width:100%;padding:13px;border-radius:16px;background:linear-gradient(135deg,#003D80,#2E8FE8);color:#fff;font-size:13px;font-weight:700;border:none;cursor:pointer;margin-top:4px;font-family:'YekanBakh',sans-serif">💾 ${t('save')}</button>`;
+}
+
+/* ══════════════════════════════
+   TEST SERVICE 200MB
+══════════════════════════════ */
+const TEST_CONFIG='vless://test-uuid-ra-one@server.ra-one.net:443?type=ws&security=tls&path=%2Ftest&host=server.ra-one.net#RA-ONE-TEST-200MB';
+
+function requestTestService(){
+  if(S.testUsed){
+    const cfg=document.getElementById('test-cfg-box');
+    if(cfg)cfg.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  if(S.testRequested)return;
+  const btn=document.getElementById('btn-test');
+  if(!btn)return;
+  S.testRequested=true;
+  btn.disabled=true;
+  btn.innerHTML=`<span style="display:flex;align-items:center;gap:8px;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" style="animation:spin .7s linear infinite"><circle cx="12" cy="12" r="10" stroke-opacity=".25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>${t('test_loading')}</span>`;
+  // در prod: POST /api/test-service — در اینجا mock
+  setTimeout(()=>{
+    S.testUsed=true;
+    S.testRequested=false;
+    try{localStorage.setItem('ra_test_'+String(S.user?.id),'1');}catch(e){}
+    dbg('TEST','Test service granted for user '+String(S.user?.id));
+    toast(t('test_ok'),'🎁');
+    renderBuy();
+    setTimeout(()=>{
+      const cfg=document.getElementById('test-cfg-box');
+      if(cfg)cfg.scrollIntoView({behavior:'smooth',block:'center'});
+    },300);
+  },1500);
+}
+
+function copyTestConfig(){
+  navigator.clipboard?.writeText(TEST_CONFIG).catch(()=>{});
+  toast(t('copied'),'📋');
+  dbg('COPY','Test config copied');
+}
+
+function checkTestUsed(){
+  try{if(localStorage.getItem('ra_test_'+String(S.user?.id))==='1'){S.testUsed=true;}}catch(e){}
+}
+
+/* ══════════════════════════════
+   DEBUG CONSOLE
+══════════════════════════════ */
+const DBG={logs:[],on:!window.Telegram?.WebApp?.initData};
+function dbg(label,data,level='info'){
+  if(!DBG.on)return;
+  DBG.logs.unshift({time:new Date().toLocaleTimeString('en-US',{hour12:false}),label,data:typeof data==='object'?JSON.stringify(data,null,2):String(data),level});
+  if(DBG.logs.length>60)DBG.logs.pop();
+  const el=document.getElementById('dbg-logs');
+  if(el)renderDbgLogs();
+}
+function toggleDbg(){
+  const p=document.getElementById('dbg-panel');
+  if(!p)return;
+  const open=p.style.display==='none';
+  p.style.display=open?'flex':'none';
+  if(open){
+    document.getElementById('dbg-auth').textContent=S.authOk?'✅ Verified':'⚠️ Mock/Test';
+    document.getElementById('dbg-user').textContent=S.user?`${S.user.first_name} (${S.user.id})`:'null';
+    document.getElementById('dbg-svcs').textContent=S.services.length;
+    document.getElementById('dbg-test').textContent=S.testUsed?'✅ Used':'❌ Not yet';
+    renderDbgLogs();
+  }
+}
+function renderDbgLogs(){
+  const el=document.getElementById('dbg-logs');
+  if(!el)return;
+  if(!DBG.logs.length){el.innerHTML='<p style="color:var(--t3);font-size:12px;text-align:center;padding:24px">لاگی ثبت نشده</p>';return;}
+  el.innerHTML=DBG.logs.map(l=>`
+    <div style="border-bottom:1px solid rgba(255,255,255,.05);padding:8px 0">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+        <span style="font-size:9px;font-weight:700;padding:1px 6px;border-radius:4px;background:${l.level==='error'?'rgba(239,68,68,.2)':l.level==='warn'?'rgba(245,158,11,.2)':'rgba(16,185,129,.2)'};color:${l.level==='error'?'#F87171':l.level==='warn'?'#FBBF24':'#34D399'}">${l.level.toUpperCase()}</span>
+        <span style="font-size:10px;color:var(--t3);font-family:'Space Mono',monospace">${l.time}</span>
+        <span style="font-size:11px;font-weight:700;color:var(--ocean-l)">${l.label}</span>
+      </div>
+      <pre style="font-size:10px;color:var(--t2);white-space:pre-wrap;word-break:break-all;margin:0;line-height:1.5;font-family:'Space Mono',monospace">${l.data}</pre>
+    </div>`).join('');
+}
+
+/* ═══════ BOOT ═══════ */
+window.addEventListener('DOMContentLoaded',()=>{
+  // inject debug panel if not in Telegram
+  if(DBG.on){
+    document.body.insertAdjacentHTML('beforeend',`
+    <div id="dbg-panel" style="display:none;position:fixed;inset:0;z-index:9000;background:var(--b1);flex-direction:column;">
+      <div class="glass" style="padding:12px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;border-bottom:1px solid var(--border)">
+        <button onclick="toggleDbg()" style="width:32px;height:32px;background:var(--card);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:14px">✕</button>
+        <span style="font-size:14px;font-weight:700">🐛 Debug Console</span>
+        <span style="font-size:11px;color:var(--t3);margin-right:auto">RA ONE VPN</span>
+        <button onclick="DBG.logs=[];renderDbgLogs()" style="font-size:11px;font-weight:600;color:var(--red);background:transparent;border:none;cursor:pointer;font-family:'YekanBakh',sans-serif">پاک کردن</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px;flex-shrink:0">
+        ${[['db-auth','Auth'],['db-user','User'],['db-svcs','Services'],['db-test','Test Used']].map(([id,lbl])=>`
+        <div class="c1" style="border-radius:12px;padding:10px">
+          <p style="font-size:10px;color:var(--t3);margin-bottom:3px">${lbl}</p>
+          <p id="${id}" style="font-size:12px;font-weight:700;color:var(--ocean-l)">—</p>
+        </div>`).join('')}
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:0 14px 14px">
+        <p style="font-size:10px;font-weight:700;color:var(--t2);letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px">LOGS</p>
+        <div id="dbg-logs"></div>
+      </div>
+    </div>
+    <button onclick="toggleDbg()" title="Debug" style="position:fixed;bottom:82px;left:12px;z-index:998;width:36px;height:36px;border-radius:50%;background:rgba(0,102,204,.18);border:1px solid rgba(0,102,204,.35);color:var(--ocean-l);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)">🐛</button>`);
+    dbg('APP','Debug mode active — not running inside Telegram','info');
+  }
+  initAuth();
+});
+</script>
+</body>
+</html>
